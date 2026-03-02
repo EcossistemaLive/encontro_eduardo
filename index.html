@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontro 01: Onboarding Institucional - Eduardo</title>
+    <!-- Fontes Obrigatórias do Sistema V6 -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Merriweather:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome/Lucide Icones (Usando FA para facilidade de CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- NÚCLEO DA IDENTIDADE VISUAL V6.0 --- */
+        :root {
+            /* Atmosfera Absoluta */
+            --live-deep: #06192a;
+
+            /* Superfícies Glass Refractive */
+            --live-glass: rgba(10, 36, 61, 0.70);
+            --live-glass-hover: rgba(15, 45, 75, 0.85);
+            --glass-blur: blur(16px) saturate(180%);
+
+            /* Luz & Ação */
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --kinetic-gradient: linear-gradient(90deg, #ffffff 0%, #cccccc 50%, #00e800 100%);
+
+            /* Física & Micro-springs */
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+            /* Bordas Inteligentes */
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 232, 0, 0.4);
+
+            /* Tipografia */
+            --font-ui: 'Poppins', sans-serif;
+            --font-analytical: 'Merriweather', serif;
+
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        /* --- AMBIENTE FÍSICO (ENVIRONMENT) --- */
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--live-deep);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            /* Camada Textura cubes.png no Pseudo-elemento abaixo */
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.15;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Lanterna / Aurora de Fundo */
+        .bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--live-accent-dim) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+            transition: all 0.5s var(--ease-fluid);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- HEADER & BRAND --- */
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .tag-status {
+            background: var(--live-accent-dim);
+            border: 1px solid var(--border-active);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--live-accent);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* --- HERO: TIPOGRAFIA CINÉTICA --- */
+        .hero {
+            padding: 5rem 0 3rem;
+            text-align: center;
+        }
+
+        .kinetic-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textShine 5s linear infinite;
+        }
+
+        @keyframes textShine {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        .hero-details {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .badge-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--live-glass);
+            border: 1px solid var(--border-subtle);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .badge-info i {
+            color: var(--live-accent);
+        }
+
+        /* --- CARDS "HALO" COM FÍSICA --- */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding-bottom: 5rem;
+        }
+
+        .halo-card {
+            background: var(--live-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            transition: transform 0.4s var(--spring-bounce), box-shadow 0.4s var(--ease-fluid), border-color 0.4s var(--ease-fluid);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Luz interna orientada por mouse (Matrix Effect) - Implementado via JS */
+        .halo-card::before {
+            content: '';
+            position: absolute;
+            top: var(--y, 50%);
+            left: var(--x, 50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 232, 0, 0.1) 0%, transparent 60%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @media (hover: hover) {
+            .halo-card:hover {
+                transform: translateY(-8px);
+                border-color: var(--border-active);
+                box-shadow: 0 15px 35px rgba(0, 232, 0, 0.05);
+                background: var(--live-glass-hover);
+            }
+
+            .halo-card:hover::before {
+                opacity: 1;
+            }
+        }
+
+        .halo-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            font-size: 0.85rem;
+            color: var(--live-accent);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .halo-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analytic-text {
+            font-family: var(--font-analytical);
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 0.8rem;
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .check-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--live-accent);
+            font-size: 0.8rem;
+            top: 4px;
+        }
+
+        /* --- BOTÃO GHOST NEON (Doherty Threshold & Micro-Springs) --- */
+        .neon-action-container {
+            text-align: center;
+            margin-top: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        .ghost-neon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: transparent;
+            border: 1px solid var(--live-accent);
+            color: var(--live-accent);
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-family: var(--font-ui);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 0 10px var(--live-accent-dim), inset 0 0 10px var(--live-accent-dim);
+            transition: all 0.3s var(--spring-bounce);
+        }
+
+        @media (hover: hover) {
+            .ghost-neon-btn:hover {
+                background: var(--live-accent);
+                color: var(--live-deep);
+                box-shadow: 0 0 25px rgba(0, 232, 0, 0.4);
+                transform: translateY(-2px);
+            }
+        }
+
+        .ghost-neon-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--live-accent);
+            border-bottom-color: var(--live-accent);
+        }
+
+        /* --- MOBILE INTELLIGENCE --- */
+        @media (max-width: 768px) {
+            .kinetic-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .agenda-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .halo-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow" id="mouseGlow"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png"
+                    alt="Live Consultoria">
+            </div>
+            <div class="tag-status">Onboarding Cliente</div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <h1 class="kinetic-title">Encontro 01: Onboarding Institucional & Diagnóstico </h1>
+
+            <div class="hero-details">
+                <div class="badge-info">
+                    <i class="fa-regular fa-calendar-check"></i> Data: 03/03/2026
+                </div>
+                <div class="badge-info">
+                    <i class="fa-regular fa-clock"></i> Horário: 16h00
+                </div>
+                <div class="badge-info">
+                    <i class="fa-solid fa-map-location-dot"></i> Endereço: Sede Live Consultoria
+                </div>
+                <div class="badge-info">
+                    <i class="fa-solid fa-user-tie"></i> Cliente: Eduardo
+                </div>
+            </div>
+        </section>
+
+        <!-- Pauta / Agenda -->
+        <section class="agenda-grid">
+
+            <!-- Etapa 1 -->
+            <div class="halo-card card-physics">
+                <div class="step-number">Tópico 1</div>
+                <h3>Formalização Contratual</h3>
+                <p class="analytic-text">Validação dos escopos de atuação, garantias e alinhamento de expectativas
+                    jurídicas para a transição transparente.</p>
+                <ul class="check-list">
+                    <li>Assinatura de Termos e Acordos (NDA/Prestação)</li>
+                    <li>Revisão do Cronograma de Entregáveis</li>
+                    <li>SLA de Atendimento Corporativo</li>
+                </ul>
+            </div>
+
+            <!-- Etapa 2 -->
+            <div class="halo-card card-physics">
+                <div class="step-number">Tópico 2</div>
+                <h3>Coleta de Dados Pendentes</h3>
+                <p class="analytic-text">Finalização do dossiê primário com informações estruturais da empresa para
+                    embasar o mapeamento de processos.</p>
+                <ul class="check-list">
+                    <li>Histórico Contábil/Financeiro</li>
+                    <li>Estrutura Societária e Filiais</li>
+                    <li>Sistemas Legados Utilizados</li>
+                </ul>
+            </div>
+
+            <!-- Etapa 3 -->
+            <div class="halo-card card-physics">
+                <div class="step-number">Tópico 3</div>
+                <h3>Business Model Assessment</h3>
+                <p class="analytic-text">Análise aprofundada do modelo de negócio atual: diferenciais competitivos
+                    fundamentais, propostas de valor e ciclo de monetização.</p>
+                <ul class="check-list">
+                    <li>Mapeamento das Fontes de Receita</li>
+                    <li>Audiência Alvo e Posicionamento B2B/B2C</li>
+                    <li>Métricas Históricas de Conversão</li>
+                </ul>
+            </div>
+
+            <!-- Etapa 4 -->
+            <div class="halo-card card-physics">
+                <div class="step-number">Tópico 4</div>
+                <h3>Diagnóstico Inicial Operacional</h3>
+                <p class="analytic-text">Mapeamento heurístico (As-Is) identificando gargalos imediatos e oportunidades
+                    (Low-hanging fruits) de eficiência.</p>
+                <ul class="check-list">
+                    <li>Cultura Interna x Realidade Executiva</li>
+                    <li>Infraestrutura Tecnológica</li>
+                    <li>Processamento Logístico e Suprimentos</li>
+                </ul>
+            </div>
+
+            <!-- Etapa 5 -->
+            <div class="halo-card card-physics">
+                <div class="step-number">Tópico 5</div>
+                <h3>Squad: Gestor Operacional</h3>
+                <p class="analytic-text">Plano de ação imediato para a vaga de Executivo de Operações (Partner Track),
+                    crucial para escalabilidade.</p>
+                <ul class="check-list">
+                    <li>Aprovação do Perfil Ideal (ICP Candidato)</li>
+                    <li>Estratégia de Aquisição (Headhunting)</li>
+                    <li>Onboarding do novo Gestor</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <div class="neon-action-container">
+            <a href="#" class="ghost-neon-btn">
+                <i class="fa-solid fa-file-pdf"></i> Baixar Pauta Completa (PDF)
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer Requirement -->
+    <footer>
+        &copy; 2026 Live Consultoria — Elite V6.0 Design<br>
+        <a href="mailto:cleberdonato@ecossistemalive.com.br">₢ Powered by Cléber Donato.</a>
+    </footer>
+
+    <!-- Scripts de Microinterações (AI + Physics) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Flashlight Effect no background (suave para mobile)
+            if (window.matchMedia("(hover: hover)").matches) {
+                const bgGlow = document.getElementById('mouseGlow');
+                document.addEventListener('mousemove', (e) => {
+                    bgGlow.style.left = e.clientX + 'px';
+                    bgGlow.style.top = e.clientY + 'px';
+                });
+
+                // Halo / Matrix Effect nos Cards Individuais
+                const cards = document.querySelectorAll('.card-physics');
+                cards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        card.style.setProperty('--x', `${x}px`);
+                        card.style.setProperty('--y', `${y}px`);
+                    });
+                });
+            }
+
+            // AI Typography Adapter Simulation (Transition to Analytical mode if reading long)
+            let readTimer;
+            const texts = document.querySelectorAll('.analytic-text');
+
+            texts.forEach(t => {
+                t.addEventListener('mouseenter', () => {
+                    readTimer = setTimeout(() => {
+                        t.style.fontWeight = '400';
+                        t.style.letterSpacing = '0.2px';
+                    }, 5000); // 5 sec threshold for analytical focus
+                });
+                t.addEventListener('mouseleave', () => {
+                    clearTimeout(readTimer);
+                    t.style.fontWeight = '300';
+                    t.style.letterSpacing = 'normal';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
